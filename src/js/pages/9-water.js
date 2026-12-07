@@ -1,0 +1,11 @@
+/* Page: water */
+PAGES.push({id:'water',grp:'Water Levels',nav:'Water Levels of Main Rivers',title:'Tonle Sap Authority Water Levels',sub:'Water levels of main rivers. Unit: meters (m). Sources: Ministry of Water Resources and Meteorology, Mekong River Commission.',filters:['Province','Month','Year'],gen:genWater,
+ cols:[{k:'Province'},{k:'Station'},{k:'Year'},{k:'Month'},num('Water Level (m)'),num('Warning Level (m)'),{k:'Status',label:'Status',render:r=>+r['Water Level (m)']>+r['Warning Level (m)']?'<span class="pill bad">Warning</span>':'<span class="pill ok">Normal</span>'}],
+ render(h,rows){const v=rows.map(r=>+r['Water Level (m)']),w=rows.filter(r=>+r['Water Level (m)']>+r['Warning Level (m)']).length,st=[...new Set(rows.map(r=>r.Station))];
+  const sa=st.map(s=>{const g=rows.filter(r=>r.Station===s);return{s,v:avg(g,'Water Level (m)'),w:avg(g,'Warning Level (m)')}});
+  const over=rows.filter(r=>+r['Water Level (m)']>+r['Warning Level (m)']).sort((a,b)=>(b['Water Level (m)']-b['Warning Level (m)'])-(a['Water Level (m)']-a['Warning Level (m)'])).slice(0,4);
+  const wl=`<div class="wl"><h4>Over warning level</h4>${over.length?over.map(r=>`<div class="wr"><span>${esc(r.Station.replace(/\s*\(.*/,''))} <small>${esc(r.Month)} ${esc(r.Year)}</small></span><b>${fmt(r['Water Level (m)'])} m</b><small>limit ${fmt(r['Warning Level (m)'])}</small></div>`).join(''):'<div class="wk">All readings are below their warning level.</div>'}</div>`;
+  h.innerHTML=`<div class="kpis">${kpi('Average level',v.length?fmt(v.reduce((a,b)=>a+b,0)/v.length)+' m':'-')}${kpi('Max level',v.length?fmt(Math.max(...v))+' m':'-')}${kpi('Min level',v.length?fmt(Math.min(...v))+' m':'-')}${kpi('Stations',st.length)}${kpi('Readings in warning',w)}</div>
+  <div class="grid g2">${panel('Readings','','t1')}${panel('Status',donut([{name:'Normal',v:rows.length-w,c:'var(--s1)'},{name:'Warning',v:w,c:'var(--s4)'}],{center:String(rows.length),sub:'readings'})+wl)}</div>
+  ${panel('Level vs warning threshold by station (m)',levelChart(sa.map(x=>stLabel(x.s)),sa.map(x=>x.v),sa.map(x=>x.w)))}`;
+  table($('#t1',h),this.cols,rows,{size:8});return[['Average level (m)',v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'-'],['Stations',st.length],['Readings in warning',w]]}});

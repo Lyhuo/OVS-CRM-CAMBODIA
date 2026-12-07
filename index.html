@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OVS CRM Cambodia - Agriculture Report</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+Khmer:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/case-report.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/auth-nav.css">
+<link rel="stylesheet" href="assets/css/login.css">
+<link rel="stylesheet" href="assets/css/visuals.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="nav" aria-label="Report pages"></nav>
+  <main>
+    <header class="hero">
+      <div class="hico" id="hico"></div>
+      <div class="htxt"><h1 id="ttl"></h1><p id="sub"></p></div>
+      <div class="acts">
+        <button class="btn" id="bUp"><span data-ic="upload"></span>Upload</button>
+        <button class="btn" id="bEx"><span data-ic="download"></span>Export</button>
+        <button class="btn pri" id="bSh"><span data-ic="mail"></span>Share by email</button>
+      </div>
+      <div class="hbg" id="hbg" aria-hidden="true"></div>
+    </header>
+    <div class="bar">
+      <div class="fld grow"><label for="q">Search</label><div class="sw"><span data-ic="search"></span><input id="q" type="search" placeholder="Search all columns"></div></div>
+      <div id="flt" class="row" style="align-items:end"></div>
+      <button class="btn amber" id="bRs"><span data-ic="reset"></span>Reset filter</button>
+    </div>
+    <div id="view" class="grid"></div>
+    <div class="foot" id="foot"></div>
+  </main>
+</div>
+<div id="toast" hidden></div>
+
+<script src="src/js/config/firebase-config.js"></script>
+<script src="src/js/core/utils.js"></script>
+<script src="src/js/data/sample-data.js"></script>
+<script src="src/js/core/charts.js"></script>
+<script src="src/js/data/geo-cambodia.js"></script>
+<script src="src/js/core/table.js"></script>
+<script src="src/js/core/components.js"></script>
+<script src="src/js/pages/1-usage.js"></script>
+<script src="src/js/pages/2-hiring.js"></script>
+<script src="src/js/pages/3-yield.js"></script>
+<script src="src/js/pages/4-crop-price.js"></script>
+<script src="src/js/pages/5-fuel.js"></script>
+<script src="src/js/pages/6-fertilizer.js"></script>
+<script src="src/js/pages/7-area.js"></script>
+<script src="src/js/pages/8-kubota-app.js"></script>
+<script src="src/js/pages/9-water.js"></script>
+<script src="src/js/pages/10-case-report.js"></script>
+<script src="src/js/app/state.js"></script>
+<script src="src/js/app/auth.js"></script>
+<script src="src/js/app/edit-records.js"></script>
+<script src="src/js/app/nav.js"></script>
+<script src="src/js/app/files-export.js"></script>
+<script src="src/js/app/upload.js"></script>
+<script src="src/js/app/share.js"></script>
+<script src="src/js/app/main.js"></script>
+<script type="module" src="src/js/services/firebase.js"></script>
+</body>
+</html>
