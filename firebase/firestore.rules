@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// OVS CRM Cambodia - Firestore rules
+// - Only people listed in /members (by email) can read data.
+// - Only members with role "admin" can change data or manage members.
+// - The email address must be verified.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(myEmail()));
+    }
+    function isAdmin() {
+      return isMember()
+        && get(/databases/$(database)/documents/members/$(myEmail())).data.role == 'admin';
+    }
+
+    // Who may open the report. A person can read only their own entry.
+    match /members/{email} {
+      allow read: if signedIn() && (email == myEmail() || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // The report records, saved in chunks.
+    match /datasets/{pageId} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+
+      match /chunks/{chunkId} {
+        allow read: if isMember();
+        allow write: if isAdmin();
+      }
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
